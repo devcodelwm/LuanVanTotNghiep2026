@@ -1,0 +1,32 @@
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] SyntaxError: Illegal continue statement: no surrounding iteration statement
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] Failed to reload /src/contexts/AuthContext.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] SyntaxError: Illegal continue statement: no surrounding iteration statement
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] Failed to reload /src/contexts/CartContext.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] SyntaxError: Illegal continue statement: no surrounding iteration statement
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] Failed to reload /src/pages/public/Login.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] SyntaxError: Illegal continue statement: no surrounding iteration statement
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] Failed to reload /src/pages/user/Profile.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] SyntaxError: Illegal continue statement: no surrounding iteration statement
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] Failed to reload /src/components/Header.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] SyntaxError: Illegal continue statement: no surrounding iteration statement
+[2m3:08:09 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22m[vite] Failed to reload /src/pages/manager/ManagerDashboard.jsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[2m3:17:19 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mAPI login failed: Error: API /auth/login failed with 422
+    at apiRequest (http://127.0.0.1:5173/src/services/apiClient.js?t=1784103336047:39:9)
+    at async Module.loginWithApi (http://127.0.0.1:5173/src/services/user.js?t=1784103336050:81:19)
+    at async handleLoginSubmit (http://127.0.0.1:5173/src/pages/public/Login.jsx?t=1784103336050:86:24)
+[2m3:17:26 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mAPI login failed: Error: API /auth/login failed with 422
+    at apiRequest (http://127.0.0.1:5173/src/services/apiClient.js?t=1784103336047:39:9)
+    at async Module.loginWithApi (http://127.0.0.1:5173/src/services/user.js?t=1784103336050:81:19)
+    at async handleLoginSubmit (http://127.0.0.1:5173/src/pages/public/Login.jsx?t=1784103336050:86:24)
+[2m3:17:34 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mAPI login failed: Error: API /auth/login failed with 422
+    at apiRequest (http://127.0.0.1:5173/src/services/apiClient.js?t=1784103336047:39:9)
+    at async Module.loginWithApi (http://127.0.0.1:5173/src/services/user.js?t=1784103336050:81:19)
+    at async handleLoginSubmit (http://127.0.0.1:5173/src/pages/public/Login.jsx?t=1784103336050:86:24)
+[2m3:17:47 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mAPI login failed: Error: API /auth/login failed with 422
+    at apiRequest (http://127.0.0.1:5173/src/services/apiClient.js?t=1784103336047:39:9)
+    at async Module.loginWithApi (http://127.0.0.1:5173/src/services/user.js?t=1784103336050:81:19)
+    at async handleLoginSubmit (http://127.0.0.1:5173/src/pages/public/Login.jsx?t=1784103336050:86:24)
+[2m3:17:51 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mAPI login failed: Error: API /auth/login failed with 422
+    at apiRequest (http://127.0.0.1:5173/src/services/apiClient.js?t=1784103336047:39:9)
+    at async Module.loginWithApi (http://127.0.0.1:5173/src/services/user.js?t=1784103336050:81:19)
+    at async handleLoginSubmit (http://127.0.0.1:5173/src/pages/public/Login.jsx?t=1784103336050:86:24)

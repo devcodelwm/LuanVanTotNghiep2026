@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Homer Complex</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-container": "#fffbff",
+                        "surface-variant": "#d3e4fe",
+                        "on-surface-variant": "#5b4041",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "secondary-container": "#dae2fd",
+                        "primary": "#b90538",
+                        "outline": "#8f6f71",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary-fixed": "#002112",
+                        "on-tertiary-container": "#f6fff6",
+                        "on-background": "#0b1c30",
+                        "secondary": "#565e74",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed": "#ffdadb",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed-dim": "#ffb2b7",
+                        "tertiary-fixed": "#82f9ba",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-primary": "#ffb2b7",
+                        "tertiary-fixed-dim": "#64dca0",
+                        "outline-variant": "#e3bdbf",
+                        "on-tertiary-fixed-variant": "#005233",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#008656",
+                        "on-primary-fixed": "#40000d",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#dc2c4f",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-secondary-container": "#5c647a",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#92002a",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-tint": "#bc0b3b",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#006a43",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .card-image-wrapper {
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .card-image-wrapper img {
+            transition: transform 0.3s ease;
+        }
+        .card-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- Sticky TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm px-margin-mobile md:px-margin-desktop py-4 transition-all duration-300 border-b border-surface-variant/50">
+<div class="max-w-container-max mx-auto flex items-center justify-between">
+<!-- Logo -->
+<a class="flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-primary text-[32px] group-hover:scale-110 transition-transform">cottage</span>
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Homer</span>
+</a>
+<!-- Search Bar (Desktop) -->
+<div class="hidden md:flex items-center bg-surface-container-lowest border border-outline-variant rounded-full shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+<div class="px-6 py-3 border-r border-outline-variant hover:bg-surface-container-low rounded-l-full transition-colors flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Nhận phòng</span>
+<span class="text-sm text-on-surface-variant font-light truncate w-24">Thêm ngày</span>
+</div>
+<div class="px-6 py-3 border-r border-outline-variant hover:bg-surface-container-low transition-colors flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Trả phòng</span>
+<span class="text-sm text-on-surface-variant font-light truncate w-24">Thêm ngày</span>
+</div>
+<div class="pl-6 pr-2 py-2 hover:bg-surface-container-low rounded-r-full transition-colors flex items-center justify-between min-w-[120px]">
+<div class="flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Khách</span>
+<span class="text-sm text-on-surface-variant font-light truncate w-16">Thêm khách</span>
+</div>
+<button class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary-container transition-colors ml-2">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+</div>
+</div>
+<!-- Mobile Search Icon -->
+<div class="md:hidden flex items-center">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4">
+<a class="hidden lg:block font-label-md text-label-md text-on-surface hover:bg-surface-container-low px-4 py-2 rounded-full transition-colors" href="#">Cho thuê nhà</a>
+<button class="hidden lg:flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="material-symbols-outlined">language</span>
+</button>
+<!-- Profile Menu -->
+<div class="relative group">
+<button class="flex items-center gap-3 border border-outline-variant p-2 pl-3 rounded-full hover:shadow-md transition-shadow bg-surface-container-lowest">
+<span class="material-symbols-outlined text-on-surface">menu</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-surface overflow-hidden">
+<span class="material-symbols-outlined text-xl">person</span>
+</div>
+</button>
+<!-- Dropdown Content (Hidden by default, shown on hover for demo) -->
+<div class="absolute right-0 top-full mt-2 w-64 bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+<a class="block px-4 py-3 text-sm font-semibold text-on-surface hover:bg-surface-container-low transition-colors" href="#">Đơn đặt phòng của tôi</a>
+<hr class="border-outline-variant my-1"/>
+<a class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-low transition-colors" href="#">Quản lý Vận hành</a>
+<a class="block px-4 py-3 text-sm text-on-surface hover:bg-surface-container-low transition-colors" href="#">Trang Quản trị</a>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[100px] md:pt-[120px] pb-stack-lg max-w-container-max mx-auto w-full px-margin-mobile md:px-margin-desktop">
+<!-- Filters Area -->
+<div class="mb-stack-lg relative">
+<div class="flex gap-8 overflow-x-auto hide-scrollbar pb-4 -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0 scroll-smooth">
+<button class="flex flex-col items-center gap-2 min-w-max text-on-surface border-b-2 border-on-surface pb-2 opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[28px]">home</span>
+<span class="font-label-sm text-label-sm font-semibold">Tất cả</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-max text-on-surface-variant hover:text-on-surface border-b-2 border-transparent hover:border-outline-variant pb-2 opacity-70 hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[28px]">apartment</span>
+<span class="font-label-sm text-label-sm">Căn hộ Studio</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-max text-on-surface-variant hover:text-on-surface border-b-2 border-transparent hover:border-outline-variant pb-2 opacity-70 hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[28px]">domain</span>
+<span class="font-label-sm text-label-sm">Penthouse</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-max text-on-surface-variant hover:text-on-surface border-b-2 border-transparent hover:border-outline-variant pb-2 opacity-70 hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[28px]">pool</span>
+<span class="font-label-sm text-label-sm">View Hồ Bơi</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-max text-on-surface-variant hover:text-on-surface border-b-2 border-transparent hover:border-outline-variant pb-2 opacity-70 hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[28px]">yard</span>
+<span class="font-label-sm text-label-sm">View Sân Vườn</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-max text-on-surface-variant hover:text-on-surface border-b-2 border-transparent hover:border-outline-variant pb-2 opacity-70 hover:opacity-100 transition-all">
+<span class="material-symbols-outlined text-[28px]">family_restroom</span>
+<span class="font-label-sm text-label-sm">Phòng Gia Đình</span>
+</button>
+</div>
+<!-- Optional Filter Button on the right -->
+<div class="hidden md:flex absolute right-0 top-0 bottom-0 items-start bg-gradient-to-l from-surface via-surface to-transparent pl-8">
+<button class="flex items-center gap-2 border border-outline-variant px-4 py-2 rounded-xl hover:bg-surface-container-low transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+                    Bộ lọc
+                </button>
+</div>
+</div>
+<!-- Listings Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+<!-- Card 1 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Căn Studio 101" class="w-full h-full object-cover rounded-2xl" data-alt="A modern, brightly lit studio apartment interior with sleek minimalist furniture, large windows showing a distant city view, soft warm sunlight creating a cozy atmosphere. The room features white walls, wooden flooring, and a plush grey sofa, embodying a premium, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6bm84ErYn6c63-IXVyroNtyhs02IBJfKyK0GA4r_ZFwLlD59c4PWvUc5l9OgYzjyGYFPpJrk1wciJUSNi6tFpJ22raqGmLDiJoLuqcu4fTyo5xaxpUj29iOlUXjOocj3C0cr4wohQh8cXWPGMU30QSp2yAaz3UlYkSc4TSVbIyijZRpVzclTUXU5w44U7zFHTYd2_9WUyU4SO-AJLJFJRcp6rtE11m0jzm0cv9d6Ivy9CCnYgMA-rhk0YrE4hOmL7Q_CXF9dyflnA"/>
+<button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Căn Studio 101</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.98</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">View thành phố</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">1.200.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Penthouse Diamond" class="w-full h-full object-cover rounded-2xl" data-alt="A luxurious penthouse living room with floor-to-ceiling windows overlooking an infinity pool. The interior features contemporary design, dark leather accents, and subtle ambient lighting. The color palette is sophisticated with deep greys and warm ambient glows, conveying a high-end minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHd79JlUXN3aMX3T5vfM2XlYOO-lTalgmE9755i0qYb1NyepzqLBkG2AdJfxBNcYNdHok3ERXWtvK3mWbl4TRsYJTHj1zek1e5S8DaUqEJMpJvLe6j_Dud0zPaoMQUvvR2HhWP3QN1PIaKLAx78f2DUishVsF-E8K6EW-ITwpNmo8ksf5prW5A2WKrjYOwPfLKfwtlhJ_ts6-ZftdKzQJsgoE4vdsKWnQ0eAzJLl8lFBYME0vkq0XSNr1tJo7TcdcbJNQgBnw60C5_"/>
+<button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Penthouse Diamond</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">5.0</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">Hồ bơi riêng</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">5.500.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Garden Suite 204" class="w-full h-full object-cover rounded-2xl" data-alt="A serene bedroom overlooking a lush green garden through large glass sliding doors. The room is styled with natural textures, a white comfortable bed, and soft morning light filtering through the leaves. The mood is peaceful, bright, and deeply connected to nature." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlohV39A0ZUSluLwpIrSidHavEls-gwbwsNsWqHi8zy-YnTOowgrMSjjOg-RQT6bjm2LaRNvnpFKeICXaUrNr3BptCWxPXCrlR0HrBH6nX6_IEP4zvNY__YWaTzOMLzXuV8HXnaeM8jLR1EK3mwmTW63Xz1qVIKD6YQuKGreldvK6nmqhYZUN-zJbFaWoXuBEMxj558DwrdyFVl72uZr8ViPhjQeMl6nMTO9RZ5CJCnPnt-hp5Wz0XZNvUYru9xbNtLJbiFUkYNXYJ"/>
+<button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Garden Suite 204</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.95</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">View sân vườn tĩnh lặng</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">1.800.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Family Room 301" class="w-full h-full object-cover rounded-2xl" data-alt="A spacious family room setup with two large beds, a small dining area, and a bright, airy aesthetic. The interior is modern and welcoming, featuring light pastel tones and large windows letting in abundant daylight. The design suggests comfort, cleanliness, and premium hospitality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByBXniDQrZrJBn8U08efVP7qNBX1F_xZR6S2SqNO9xW0-zjmZnwyfWbOohjAPs9MhfdLzIhVQKPqd71FDzcXDg1FhpOi2WS6TtWKI-UUx1G3RfTXtxgho0f-dijC-TWWkchY3ldhGm5UmpULj4YYDDOwVZerIw7lirO-yKDsA-HBNsJzXyEqvaSpRnmWziNVvbdUVIkVbbh58BNIPBZf9GYe88XKiX7l4JQlznvDfD_hlORmDHyNs74cBHn7Z5XAWXKw2MjZl1Zu8e"/>
+<button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Family Room 301</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.92</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">Không gian mở, gần công viên</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">2.200.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Sky View Studio" class="w-full h-full object-cover rounded-2xl" data-alt="A sleek, modern apartment balcony at sunset, overlooking a sprawling city skyline. The balcony features comfortable outdoor seating and subtle lighting. The interior seen through the glass is warm and inviting, showcasing a premium, minimalist lifestyle design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXusUM9Tbinocm_sgoebTisC75JdH_0eQuB6gp-qsSeQRrP_mt0lk-NxKj47lX6fOglxSI7mQ1CoQ3KOHEjCHDu28eRA_rpl82QVvM4c7OM0-j3S3ssS63xxAaz1VDY10MA1IUusMyZWMpCSQ1BDfpzQ6k4RPlg64iGFMWseUMgQkJbH7ho7-3I8M1STmnq1f42iZnbAaO0WZobRM_kMhobyrRkeAp0zbzjgFDPjPIxFR5afz7qt77vF5Y7WU5G3rlgBx6wKjbabiZ"/>
+<button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Sky View Studio</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.89</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">Ban công rộng, view hoàng hôn</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">1.500.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Cozy Room 105" class="w-full h-full object-cover rounded-2xl" data-alt="A cozy, elegantly designed interior featuring a large comfortable bed with high-end linens, bathed in soft, diffused natural light from a nearby window. The room employs a soft beige and white color scheme, creating a calm, minimalist retreat perfect for relaxation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcFhIDpkHvry1I6LEKyN8LhMV0h3NrQx2xezTtnuv-T03sjU4NKpRIQwORTMlMWwKc7SjOV8tA_14W4pYkWI_5gY5EG25VDlQ-imNn5-w61Yj9zLTpfsat33ly-alJh01WyuEQf2K-JS_dmtPWMiyjkindca9AKMbehtRXqQ7bH68dfQDBgAYa-qG3VqSGyEiXYd56DYo_nyNkOsG2KcjsJF5hVYUyEIVRcpIJXkOaHCl64kAqo0r7frBHe4YOTiBimXNyJhnb-kTa"/>
+<button class="absolute top-3 right-3 text-primary hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Cozy Room 105</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.99</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">Yên tĩnh, nội thất cao cấp</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">1.350.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Deluxe Apt 402" class="w-full h-full object-cover rounded-2xl" data-alt="A modern kitchen and living area in an open-plan apartment. The kitchen boasts clean white cabinetry and modern appliances, while the living area features a stylish sofa and a large flat-screen TV. Bright, airy, and functional, capturing a premium short-term rental aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATQPz2mo3g7IFm3kNWxGZZ5ysxXQ6pAeXKnifY7jUEYG_dWQ5-jOeRzdE4hBHyY2vRbbIQIFGJ1W-r1IeoQtTYoOc6m6i7GekiIUAuwLh8OTX2hsBzzEIhi-3Tzyz68iWTRZH_oIZvvebwhycyh8G1VpfbQLdFvLYYPu4G-w37LtO9PHaxWytINbe7oGBH3zO_rlvOhj5PGSCqHvfvIDvU9UDBxYtVWNK0sHFVIQek4B0khANAevi9bF0soBR-DPnrRqHMhcwH0eVg"/>
+<button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Deluxe Apt 402</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.85</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">Đầy đủ tiện nghi bếp</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">1.600.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+<!-- Card 8 -->
+<div class="group cursor-pointer">
+<div class="card-image-wrapper relative aspect-square mb-3 bg-surface-variant">
+<img alt="Poolside Villa" class="w-full h-full object-cover rounded-2xl" data-alt="A striking view of a modern swimming pool at a luxury complex, surrounded by stylish loungers and tropical plants. The water is crystal clear blue, reflecting the modern architecture of the building. The scene is sunlit, vibrant, and highly inviting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBByu7G41I0avvzGpjMnUCNIA-mJrfZngqLWA-fzUZ3pu1Ls3bqRoKZAfetePw7skfZdV_21sQ5ZQcmtYl36S3e_rM_c1dp5DYejGPMXAnAC1pvnvlas2afdFD-2HcpFer51mDcnwY6sO7NIGJcUJdqdRm7F6OKqOJ_BW36BQdJo3ZlTifuGJC4mVJXpPEpygha1ULAteMaqFQM2BN6ZcQl9mpEb_W0hCG56-2YEC4WJJmxSmF5CZGbITvpKfCUQmwYCyuafAw5XsLb"/>
+<button class="absolute top-3 right-3 text-white hover:scale-110 transition-transform drop-shadow-md z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">favorite</span>
+</button>
+</div>
+<div class="flex justify-between items-start">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate pr-2">Poolside Villa</h3>
+<div class="flex items-center gap-1 shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.97</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mt-1 truncate">View trực diện hồ bơi</p>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-bold text-on-surface">3.200.000đ</span>
+<span class="text-on-surface-variant text-sm">/ đêm</span>
+</div>
+</div>
+</div>
+<!-- Load More Button (Optional for UX) -->
+<div class="mt-12 flex justify-center">
+<button class="px-6 py-3 border border-on-surface rounded-xl font-label-md text-label-md hover:bg-surface-container-low transition-colors text-on-surface">
+                Hiển thị thêm
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant py-stack-md mt-auto">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-on-surface-variant font-label-md text-label-md flex items-center gap-2">
+<span>© 2026 Homer Complex</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Hỗ trợ</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Chính sách hủy phòng</a>
+<div class="hidden md:flex items-center gap-2 ml-4">
+<button class="flex items-center gap-1 font-label-md text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">language</span>
+                        Tiếng Việt
+                    </button>
+<button class="font-label-md text-on-surface hover:text-primary transition-colors font-bold">
+                        VND
+                    </button>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

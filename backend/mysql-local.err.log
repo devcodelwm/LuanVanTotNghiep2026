@@ -1,0 +1,10 @@
+2026-07-21T05:39:57.189836Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-07-21T05:39:57.477827Z 0 [System] [MY-010116] [Server] C:\wamp\bin\mysql\mysql9.1.0\bin\mysqld.exe (mysqld 9.1.0) starting as process 13736
+2026-07-21T05:39:57.499703Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-07-21T05:39:57.501106Z 1 [ERROR] [MY-012271] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-07-21T05:39:57.501729Z 1 [ERROR] [MY-012278] [InnoDB] The innodb_system data file 'ibdata1' must be writable
+2026-07-21T05:39:57.502409Z 1 [ERROR] [MY-010334] [Server] Failed to initialize DD Storage Engine
+2026-07-21T05:39:57.503910Z 0 [ERROR] [MY-010020] [Server] Data Dictionary initialization failed.
+2026-07-21T05:39:57.504488Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-07-21T05:39:57.510422Z 0 [System] [MY-010910] [Server] C:\wamp\bin\mysql\mysql9.1.0\bin\mysqld.exe: Shutdown complete (mysqld 9.1.0)  MySQL Community Server - GPL.
+2026-07-21T05:39:57.510722Z 0 [System] [MY-015016] [Server] MySQL Server - end.

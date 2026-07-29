@@ -1,0 +1,56 @@
+2026-07-21T14:23:36Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-07-21T14:23:36Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-07-21T14:23:46Z INF +--------------------------------------------------------------------------------------------+
+2026-07-21T14:23:46Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-07-21T14:23:46Z INF |  https://airplane-clone-reactions-recognised.trycloudflare.com                             |
+2026-07-21T14:23:46Z INF +--------------------------------------------------------------------------------------------+
+2026-07-21T14:23:46Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-07-21T14:23:46Z INF Version 2026.7.2 (Checksum cdb5d4432f6ae1595654a692a51308b69d2bf7af961f5578d9391837cf072df9)
+2026-07-21T14:23:46Z INF GOOS: windows, GOVersion: go1.26.4, GoArch: amd64
+2026-07-21T14:23:46Z INF Settings: map[ha-connections:1 no-autoupdate:true p:http2 protocol:http2 url:http://127.0.0.1:8000]
+2026-07-21T14:23:46Z INF cloudflared will not automatically update on Windows systems.
+2026-07-21T14:23:46Z INF Generated Connector ID: 632752b7-7d7a-4eb1-80b4-7408565fb1c0
+2026-07-21T14:23:46Z INF Initial protocol http2
+2026-07-21T14:23:46Z INF ICMP proxy will use 192.168.150.101 as source for IPv4
+2026-07-21T14:23:46Z INF ICMP proxy will use fe80::7d43:8adb:ca89:9a46 in zone Wi-Fi as source for IPv6
+2026-07-21T14:23:46Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-07-21T14:23:46Z INF ICMP proxy will use 192.168.150.101 as source for IPv4
+2026-07-21T14:23:46Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.200.33
+2026-07-21T14:23:46Z INF ICMP proxy will use fe80::7d43:8adb:ca89:9a46 in zone Wi-Fi as source for IPv6
+2026-07-21T14:23:46Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-07-21T14:23:47Z INF +--------------------------------------------------------------------------------------+
+2026-07-21T14:23:47Z INF |                               CONNECTIVITY PRE-CHECKS                                |
+2026-07-21T14:23:47Z INF +--------------------------------------------------------------------------------------+
+2026-07-21T14:23:47Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                        |
+2026-07-21T14:23:47Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+2026-07-21T14:23:47Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully      |
+2026-07-21T14:23:47Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful     |
+2026-07-21T14:23:47Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful     |
+2026-07-21T14:23:47Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+2026-07-21T14:23:47Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful   |
+2026-07-21T14:23:47Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable               |
+2026-07-21T14:23:47Z INF |                                                                                      |
+2026-07-21T14:23:47Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'http2' as primary protocol.  |
+2026-07-21T14:23:47Z INF +--------------------------------------------------------------------------------------+
+2026-07-21T14:23:47Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 status=pass target=region1.v2.argotunnel.com
+2026-07-21T14:23:47Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 status=pass target=region2.v2.argotunnel.com
+2026-07-21T14:23:47Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 status=pass target=region1.v2.argotunnel.com
+2026-07-21T14:23:47Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 status=pass target=region2.v2.argotunnel.com
+2026-07-21T14:23:47Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 status=pass target=region1.v2.argotunnel.com
+2026-07-21T14:23:47Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 status=pass target=region2.v2.argotunnel.com
+2026-07-21T14:23:47Z INF precheck component="Cloudflare API" details="API is reachable" run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 status=pass target=api.cloudflare.com:443
+2026-07-21T14:23:47Z INF precheck complete hard_fail=false run_id=e2924e84-e6e5-4a52-a5d5-ffb50b2c8ec7 suggested_protocol=http2
+2026-07-21T14:23:47Z INF Registered tunnel connection connIndex=0 connection=13cf7123-92b6-47c6-bdca-c836cf7fa3a2 event=0 ip=198.41.200.33 location=sin13 protocol=http2
+2026-07-21T16:51:11Z ERR failed to serve incoming request error="Error shutting down control stream: context canceled"
+2026-07-21T16:51:11Z ERR Serve tunnel error error="Error shutting down control stream: context canceled" connIndex=0 event=0 ip=198.41.200.33
+2026-07-21T16:51:11Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.200.33
+2026-07-21T16:51:13Z ERR Connection terminated error="Error shutting down control stream: context canceled" connIndex=0
+2026-07-21T16:51:21Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.200.33
+2026-07-21T16:51:22Z INF Registered tunnel connection connIndex=0 connection=0faa7157-5ac5-4688-b414-9cec00e0178b event=0 ip=198.41.200.33 location=sin12 protocol=http2
+2026-07-21T18:05:55Z INF Initiating graceful shutdown due to signal terminated ...
+2026-07-21T18:05:55Z INF Unregistered tunnel connection connIndex=0 event=0 ip=198.41.200.33
+2026-07-21T18:05:55Z INF Retrying connection in up to 1s connIndex=0 event=0 ip=198.41.200.33
+2026-07-21T18:05:55Z ERR Connection terminated connIndex=0
+2026-07-21T18:05:55Z ERR no more connections active and exiting
+2026-07-21T18:05:55Z INF Tunnel server stopped
+2026-07-21T18:05:55Z INF Metrics server stopped

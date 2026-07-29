@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body antialiased bg-surface text-on-surface;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar ẩn nhưng vẫn cuộn được */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Animations hệ thống */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeUp {
+    animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .animate-slideIn {
+    animation: slideIn 0.3s ease-out forwards;
+  }
+
+  @keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .animate-scaleUp {
+    animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@layer components {
+  /* Trạng thái Tab (Admin, Manager, Profile) */
+  .tab-btn-active {
+    background-color: rgba(185, 5, 56, 0.08) !important;
+    color: #b90538 !important;
+    border-left: 4px solid #b90538 !important;
+    font-weight: 700 !important;
+  }
+  .tab-btn.active {
+    color: #b90538;
+    border-bottom: 2px solid #b90538;
+  }
+
+  /* Card Image Hover (Home Page) */
+  .card-image-wrapper {
+    overflow: hidden;
+    border-radius: 1rem;
+  }
+  .card-image-wrapper img {
+    transition: transform 0.3s ease;
+  }
+  .card-image-wrapper:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Vòng tròn Avatar (Profile Page) */
+  .avatar-ring {
+    background: conic-gradient(#b90538 0%, #dc2c4f 50%, #e3bdbf 50%);
+    border-radius: 9999px;
+    padding: 3px;
+  }
+  .avatar-inner {
+    @apply bg-surface-container-lowest rounded-full w-full h-full flex items-center justify-center overflow-hidden;
+  }
+
+  /* Focus Glow cho Input (Profile Page) */
+  .field-input {
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: #b90538;
+    box-shadow: 0 0 0 3px rgba(185,5,56,0.12);
+  }
+
+  /* Nút ngày trên Custom Calendar (Room, Manager) */
+  .cal-day-btn {
+    @apply w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center text-[11px] md:text-[13px] font-medium transition-all cursor-pointer;
+  }
+  .cal-day-btn:hover:not(.disabled):not(.selected):not(.in-range) {
+    background: #e5eeff;
+  }
+  .cal-day-btn.selected {
+    background: #b90538;
+    color: #fff;
+    font-weight: 700;
+  }
+  .cal-day-btn.in-range {
+    background: #ffdadb;
+    color: #b90538;
+    font-weight: 600;
+    border-radius: 0;
+  }
+  .cal-day-btn.disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Room Detail Specific Styles */
+  .gallery-grid img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+  .sticky-card {
+    position: sticky;
+    top: 100px;
+  }
+  .amenity-chip {
+    @apply flex items-center gap-2 px-4 py-2.5 bg-surface-container-low rounded-xl text-sm text-on-surface;
+  }
+}
+
+/* Global fix for inputs missing the border width class prefix */
+.border-outline-variant {
+  border-width: 1px;
+  border-style: solid;
+  border-color: #e3bdbf;
+}

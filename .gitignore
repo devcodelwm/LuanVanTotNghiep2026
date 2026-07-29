@@ -1,0 +1,34 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and generated output
+**/node_modules/
+**/vendor/
+**/dist/
+**/build/
+**/*.exe
+
+# Runtime data and logs
+**/.phpunit.result.cache
+**/storage/*.key
+**/storage/framework/cache/
+**/storage/framework/sessions/
+**/storage/framework/views/
+**/public/build/
+**/public/hot
+
+# Local browser/test artifacts
+**/.chrome-temp*/
+**/*.png
+!stitch_thietkegiaodien/*.png
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

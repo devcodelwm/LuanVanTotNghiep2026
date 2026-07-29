@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@config "../../tailwind.config.js";
+
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+
+/* Custom styles from the original project */
+
+/* Hide Scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tab button active state */
+.tab-btn-active {
+  background-color: rgba(185, 5, 56, 0.08) !important;
+  color: #b90538 !important;
+  border-left: 4px solid #b90538 !important;
+  font-weight: 700 !important;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp {
+  animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.animate-scaleUp {
+  animation: scaleUp 0.25s ease-out forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Room detail grid and gallery images */
+.gallery-grid img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.card-image-wrapper {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.card-image-wrapper img {
+  transition: transform 0.3s ease;
+}
+.card-image-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+/* Custom Calendar Styles */
+.cal-day-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.cal-day-btn:hover:not(.disabled):not(.selected):not(.in-range) {
+  background: #e5eeff;
+}
+.cal-day-btn.selected {
+  background: #b90538;
+  color: #fff;
+  font-weight: 700;
+}
+.cal-day-btn.in-range {
+  background: #ffdadb;
+  color: #b90538;
+  font-weight: 600;
+  border-radius: 0;
+}
+.cal-day-btn.disabled {
+  color: #ccc;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.cal-day-btn.booked-date {
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+.cal-day-btn.held-date {
+  background: #f1f5f9;
+  color: #64748b;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+.cal-day-btn.maintenance-date {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+.cal-day-btn.maintenance-edge-date {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+
+/* Cart Calendar Styles */
+.cart-cal-day-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.cart-cal-day-btn:hover:not(.disabled):not(.selected):not(.in-range) {
+  background: #e5eeff;
+}
+.cart-cal-day-btn.selected {
+  background: #b90538;
+  color: #fff;
+  font-weight: 700;
+}
+.cart-cal-day-btn.in-range {
+  background: #ffdadb;
+  color: #b90538;
+  font-weight: 600;
+  border-radius: 0;
+}
+.cart-cal-day-btn.disabled {
+  color: #ccc;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.cart-cal-day-btn.booked-date {
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+.cart-cal-day-btn.maintenance-date {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+.cart-cal-day-btn.maintenance-edge-date {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+.cart-cal-day-btn.maintenance-selected {
+  background: #f59e0b;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+.cart-cal-day-btn.maintenance-range {
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 700;
+  border-radius: 0;
+}
+.cart-cal-day-btn.booked-date,
+.cart-cal-day-btn.maintenance-date,
+.cart-cal-day-btn.maintenance-edge-date {
+  pointer-events: none;
+}
+
+/* Profile page custom styles */
+.avatar-ring {
+  background: conic-gradient(#b90538 0%, #dc2c4f 50%, #e3bdbf 50%);
+  border-radius: 9999px;
+  padding: 3px;
+}
+.avatar-inner {
+  background: #f8f9ff;
+  border-radius: 9999px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.field-input {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field-input:focus {
+  outline: none;
+  border-color: #b90538;
+  box-shadow: 0 0 0 3px rgba(185, 5, 56, 0.12);
+}
+
+.tab-btn.active {
+  color: #b90538;
+  border-bottom: 2px solid #b90538;
+}
+
+.amenity-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #eff4ff;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #0b1c30;
+}
